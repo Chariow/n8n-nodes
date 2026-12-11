@@ -38,7 +38,7 @@ jobs:
       # Node 24 ships npm >= 11.5.1, which is required for npm trusted
       # publishing over OIDC. Node 22 still ships npm 10.x and cannot authenticate.
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: 'pnpm'
@@ -107,7 +107,7 @@ jobs:
           git push origin "HEAD:${{ github.ref_name }}" --follow-tags
 
       - name: Setup Node.js for GitHub Packages
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: 'https://npm.pkg.github.com'
